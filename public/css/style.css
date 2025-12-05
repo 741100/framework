@@ -1,0 +1,42 @@
+/* Simple styles for the minimal app */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: #333;
+  background: #f7f7f7;
+}
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.site-header {
+  background: #2c3e50;
+  color: #fff;
+  padding: 12px 0;
+}
+.site-header h1 { margin: 0; font-size: 1.4rem; }
+.site-header a { color: #fff; text-decoration: none; }
+.site-footer { text-align: center; padding: 10px 0; font-size: 0.9rem; color: #666; }
+main.container { background: #fff; margin-top: 20px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.header{
+    background-color: #4CAF50;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+
+}
+
+
+.body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: peru;
+}
+.para{
+    font-size: 18px;
+    color: #333;
+    padding: 30px;
+}
