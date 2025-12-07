@@ -2,49 +2,33 @@
 
 namespace App\Entity;
 
-use App\Repository\CategorieRepository;
+use App\Repository\AuteurRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
-#[ORM\Entity(repositoryClass: CategorieRepository::class)]
-class Categorie
+#[ORM\Entity(repositoryClass: AuteurRepository::class)]
+class Auteur
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?int $ordre = null;
+    #[ORM\Column(length: 100)]
+    private ?string $nom = null;
 
-    #[ORM\Column(length: 150)]
-    private ?string $titre = null;
+    #[ORM\Column(length: 100)]
+    private ?string $prenom = null;
 
-    public function getId(): ?int
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeInterface $dateNaissance = null;
+
+    #[ORM\OneToMany(mappedBy: 'auteur', targetEntity: Livre::class)]
+    private Collection $livres;
+
+    public function __construct()
     {
-        return $this->id;
-    }
-
-    public function getOrdre(): ?int
-    {
-        return $this->ordre;
-    }
-
-    public function setOrdre(int $ordre): static
-    {
-        $this->ordre = $ordre;
-
-        return $this;
-    }
-
-    public function getTitre(): ?string
-    {
-        return $this->titre;
-    }
-
-    public function setTitre(string $titre): static
-    {
-        $this->titre = $titre;
-
-        return $this;
+        $this->livres = new ArrayCollection();
     }
 }

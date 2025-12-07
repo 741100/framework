@@ -2,12 +2,13 @@
 
 namespace App\Entity;
 
-use App\Repository\ArticleRepository;
-use Doctrine\DBAL\Types\Types;
+use App\Repository\LivreRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 
-#[ORM\Entity(repositoryClass: ArticleRepository::class)]
-class Article
+#[ORM\Entity(repositoryClass: LivreRepository::class)]
+class Livre
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -17,65 +18,25 @@ class Article
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
-    #[ORM\Column(type: Types::TEXT)]
-    private ?string $texte = null;
+    #[ORM\ManyToOne(inversedBy: 'livres')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Auteur $auteur = null;
 
-    #[ORM\Column]
-    private ?\DateTime $datePublication = null;
+    #[ORM\ManyToOne(inversedBy: 'livres')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Genre $genre = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $auteur = null;
+    #[ORM\Column(nullable: true)]
+    private ?int $anneePublication = null;
 
-    public function getId(): ?int
+    #[ORM\Column(length: 20, nullable: true)]
+    private ?string $isbn = null;
+
+    #[ORM\OneToMany(mappedBy: 'livre', targetEntity: Emprunt::class)]
+    private Collection $emprunts;
+
+    public function __construct()
     {
-        return $this->id;
-    }
-
-    public function getTitre(): ?string
-    {
-        return $this->titre;
-    }
-
-    public function setTitre(string $titre): static
-    {
-        $this->titre = $titre;
-
-        return $this;
-    }
-
-    public function getTexte(): ?string
-    {
-        return $this->texte;
-    }
-
-    public function setTexte(string $texte): static
-    {
-        $this->texte = $texte;
-
-        return $this;
-    }
-
-    public function getDatePublication(): ?\DateTime
-    {
-        return $this->datePublication;
-    }
-
-    public function setDatePublication(\DateTime $datePublication): static
-    {
-        $this->datePublication = $datePublication;
-
-        return $this;
-    }
-
-    public function getAuteur(): ?string
-    {
-        return $this->auteur;
-    }
-
-    public function setAuteur(string $auteur): static
-    {
-        $this->auteur = $auteur;
-
-        return $this;
+        $this->emprunts = new ArrayCollection();
     }
 }
