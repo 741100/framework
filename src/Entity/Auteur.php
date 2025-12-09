@@ -1,50 +1,35 @@
 <?php
-
 namespace App\Entity;
 
-use App\Repository\CategorieRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: CategorieRepository::class)]
-class Categorie
+#[ORM\Entity]
+class Auteur
 {
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column]
-    private ?int $id = null;
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column(type:"integer")]
+    private $id;
 
-    #[ORM\Column]
-    private ?int $ordre = null;
+    #[ORM\Column(type:"string", length:100)]
+    private $nom;
 
-    #[ORM\Column(length: 150)]
-    private ?string $titre = null;
+    #[ORM\Column(type:"string", length:100)]
+    private $prenom;
 
-    public function getId(): ?int
-    {
-        return $this->id;
+    #[ORM\OneToMany(mappedBy:"auteur", targetEntity: Livre::class, orphanRemoval:true)]
+    private $livres;
+
+    public function __construct() {
+        $this->livres = new ArrayCollection();
     }
 
-    public function getOrdre(): ?int
-    {
-        return $this->ordre;
-    }
-
-    public function setOrdre(int $ordre): static
-    {
-        $this->ordre = $ordre;
-
-        return $this;
-    }
-
-    public function getTitre(): ?string
-    {
-        return $this->titre;
-    }
-
-    public function setTitre(string $titre): static
-    {
-        $this->titre = $titre;
-
-        return $this;
-    }
+    public function getId(): ?int { return $this->id; }
+    public function getNom(): ?string { return $this->nom; }
+    public function setNom(string $nom): self { $this->nom = $nom; return $this; }
+    public function getPrenom(): ?string { return $this->prenom; }
+    public function setPrenom(string $prenom): self { $this->prenom = $prenom; return $this; }
+    public function getLivres(): Collection { return $this->livres; }
+    public function __toString(): string { return $this->prenom . ' ' . $this->nom; }
 }
+

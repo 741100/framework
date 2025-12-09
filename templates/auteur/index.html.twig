@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Auteurs{% endblock %}
+
+{% block body %}
+<h1>Liste des auteurs</h1>
+
+<a href="{{ path('auteur_new') }}">Ajouter un auteur</a>
+
+<ul>
+    {% for auteur in auteurs %}
+        <li>{{ auteur.nom }}</li>
+    {% else %}
+        <li>Aucun auteur trouvé.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

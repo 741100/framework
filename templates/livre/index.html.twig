@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+{% block title %}Livres{% endblock %}
+{% block body %}
+<h1>Livres</h1>
+<a href="{{ path('livre_new') }}">Ajouter un livre</a>
+<ul>
+    {% for livre in livres %}
+        <li>{{ livre.titre }} - {{ livre.auteur }}</li>
+    {% else %}
+        <li>Aucun livre trouvé.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
